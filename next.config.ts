@@ -1,7 +1,12 @@
-import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    domains: ['images.unsplash.com'], // 👈 Add this line
+  },
+};
+export const config = {
+  matcher: ["/api/admin/:path*", "/api/user/:path*"],
 };
 
-export default nextConfig;
+module.exports = nextConfig;

@@ -18,10 +18,12 @@
         "name": "next"
       }
     ],
+    "baseUrl": ".",              // 👈 make sure this line exists
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["*"]              // 👈 this line is correct — do not add "./*"
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]
 }
+

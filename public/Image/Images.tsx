@@ -1,0 +1,18 @@
+import Image from "next/image";
+const  images =()=>{
+     return (
+        <>
+        <Image
+        src =" https://e-10457.adzerk.net/r?e=eyJ2IjoiMS4xMyIsImF2Ijo4MTA3NTIsImF0Ijo1LCJidCI6MCwiY20iOjE1Nzk5OTMsImNoIjo0NTE2MywiY2siOnt9LCJjciI6Nzg4NDkwODU1LCJkaSI6ImRhNmRlMTBjNWMxMjQwMjBhMDg3ZDQ5MDY0NjE2MzFiIiwiZGoiOjAsImlpIjoiYjk1YmVlZmUxYTM1NDFjYjk2ZmZhNWE1YWY3YzVkMTAiLCJkbSI6MywiZmMiOjk2Mjg0ODkwNywiZmwiOjg2MTU5MzAyOCwiaXAiOiIxNTcuNDkuMTguMTE4IiwibnciOjEwNDU3LCJwYyI6NSwib3AiOjUsIm1wIjo1LCJlYyI6MCwiZ20iOjAsImVwIjpudWxs
+  LCJwciI6MjIzNjYwLCJydCI6MiwicnMiOjUwMCwic2EiOiI5NiIsInNiIjoiaS0wMDFjOTNmMjM5MWRjNzRmZiIsInNwIjoyODU1OTUwLCJzdCI6MTEyMTk1NCwidWsiOiJiMWYwMWE0OS02Y2ExLTRhYWYtOWE4Ny04ZjJiOWMyZGM5ZWEiLCJ6biI6MjM3MjA5LCJ6bSI6WzIzNzIwOV0sInRzIjoxNzYwMjM3OTE0OTgwLCJwbiI6InRvcGljcy1pbi1mZWVkIiwiZ3IiOnRydWUsImdjIjp0cnVlLCJnQyI6dHJ1ZSwiZ3MiOiJub25lIiwidHoiOiJBbWVyaWNhL05ld19Zb3JrIiwidXIiOiJodHRwczovL2FkLmRvdWJsZWNsaWNrLm5ldC9kZG0vdHJhY2tjbGsvTjcxODY3OS4zMjg2ODkzVU5TUExBU0gvQjI5MDQ0NTA0LjQyMTYyMTQ4MjtkY190cmtfYWlkPTYxMzg2NjYyMDtkY190cmtfY2lkPTIzNTEyNzAyNDtkY19sYXQ9O2RjX3JkaWQ9O3RhZ19mb3JfY2hpbGRfZGlyZWN0ZWRfdHJlYXRtZW50PTt0ZnVhPTtnZHByPSR7R0RQUn07Z2Rwcl9jb25zZW50PSR7R0RQUl9DT05TRU5UXzc1NX07bHRkPTtkY190ZHY9MSJ9&s=NEoNDa8TNqc3bT1tbHTb4_1Y_Ok"
+
+  alt="Beautiful scenery"
+  className="rounded-lg cover" 
+/>
+        
+        
+        </>
+
+     )
+}
+export default  images;
