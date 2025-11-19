@@ -1,49 +1,57 @@
-
 "use client";
-
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+interface User {
+  name: string;
+  email: string;
+  department: string;
+  phoneNo: string;
+}
 
 export default function ProfilePage() {
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchProfile = async () => {
-      const token = localStorage.getItem("token"); // Get JWT from login
+      const token = localStorage.getItem("token");
 
       if (!token) {
-        
         alert("You are not logged in!");
-        window.location.href = "/login";
+        router.push("/login");
         return;
       }
 
       try {
         const res = await fetch("/api/profile", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         });
 
         const data = await res.json();
 
         if (data.success) {
-          setUser(data.user); // Set the user fetched from DB
+          setUser(data.user);
+          // Save new token if backend sends it
+          if (data.token) localStorage.setItem("token", data.token);
         } else {
           alert(data.message || "Failed to fetch profile");
-          window.location.href = "/login";
+          localStorage.removeItem("token");
+          router.push("/login");
         }
-      } catch (error) {
-        console.error("Error fetching profile:", error);
+      } catch (err) {
+        console.error(err);
         alert("Server error. Please try again.");
-        window.location.href = "/login";
+        localStorage.removeItem("token");
+        router.push("/login");
       } finally {
         setLoading(false);
       }
     };
 
     fetchProfile();
-  }, []);
+  }, [router]);
 
   if (loading) {
     return (
@@ -85,11 +93,18 @@ export default function ProfilePage() {
         </div>
 
         <button
+          onClick={() => router.push("/update")}
+          className="mt-6 text-blue-600 font-semibold hover:underline"
+        >
+          Edit Profile
+        </button>
+
+        <button
           onClick={() => {
             localStorage.removeItem("token");
-            window.location.href = "/login";
+            router.push("/login");
           }}
-          className="mt-10 w-full bg-gradient-to-r from-red-500 to-red-600 text-white font-bold py-3 rounded-2xl shadow-xl hover:opacity-90 hover:scale-[0.98] active:scale-95 transition duration-300"
+          className="mt-4 w-full bg-gradient-to-r from-red-500 to-red-600 text-white font-bold py-3 rounded-2xl shadow-xl hover:opacity-90 hover:scale-[0.98] transition duration-300"
         >
           Logout
         </button>

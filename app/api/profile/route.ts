@@ -4,7 +4,7 @@ import { connectDB } from "../../lib/mongodb";
 import User from "../../models/User";
 
 const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
-const TOKEN_EXPIRY = "1h"; // New token expiry
+const TOKEN_EXPIRY = "1h"; // access token expiry
 
 export async function GET(req: Request) {
   try {
@@ -20,16 +20,23 @@ export async function GET(req: Request) {
     }
 
     const oldToken = authHeader.split(" ")[1];
-
-    // 2️⃣ Verify the old token
     let decoded: any;
+
+    // 2️⃣ Verify token and handle expired case
     try {
       decoded = jwt.verify(oldToken, JWT_SECRET);
-    } catch (err) {
-      return NextResponse.json(
-        { success: false, message: "Invalid or expired token" },
-        { status: 401 }
-      );
+    } catch (err: any) {
+      if (err.name === "TokenExpiredError") {
+        return NextResponse.json(
+          { success: false, message: "Token expired. Please login again." },
+          { status: 401 }
+        );
+      } else {
+        return NextResponse.json(
+          { success: false, message: "Invalid token" },
+          { status: 401 }
+        );
+      }
     }
 
     // 3️⃣ Fetch user from DB
@@ -41,7 +48,7 @@ export async function GET(req: Request) {
       );
     }
 
-    // 4️⃣ Generate a NEW token
+    // 4️⃣ Generate a NEW token to send to frontend
     const newToken = jwt.sign(
       { id: user._id, email: user.email, role: user.role },
       JWT_SECRET,
@@ -52,7 +59,7 @@ export async function GET(req: Request) {
     return NextResponse.json({
       success: true,
       user,
-      token: newToken, // send new token to client
+      token: newToken, // frontend can update token automatically
     });
   } catch (error) {
     console.error("Profile fetch error:", error);
