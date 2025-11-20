@@ -39,10 +39,10 @@ export default function LoginPage() {
       router.push("/profile");
     } else {
       alert(data.message || "Invalid OTP");
-    }    
+    }      
     
   };
-  /* 
+  /*   
   
   */
 
@@ -50,7 +50,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-white p-6">
       <div className="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-md transform hover:scale-105 transition duration-300">
         <h2 className="text-3xl font-extrabold text-center text-blue-700 mb-8 drop-shadow-md">
-          {showOtpInput ? "Verify OTP" : "Login with OTP"}
+          {showOtpInput ? "Verify OTP" : "Login with OTP" }
         </h2>
 
         {!showOtpInput ? (

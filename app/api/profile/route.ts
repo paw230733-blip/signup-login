@@ -1,4 +1,75 @@
-import { NextResponse } from "next/server";
+ import { NextResponse } from "next/server";
+import jwt from "jsonwebtoken";
+import { connectDB } from "../../lib/mongodb";
+import User from "../../models/User";
+
+const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
+const TOKEN_EXPIRY = "1h";
+
+export async function GET(req: Request) {
+  try {
+    await connectDB();
+
+    // 1⃣ token fetch
+    const authHeader = req.headers.get("authorization");
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return NextResponse.json(
+        { success: false, message: "No token provided" },
+        { status: 401 }
+      );
+    }
+
+    const oldToken = authHeader.split(" ")[1];
+    let decoded: any;
+
+    // 2⃣ verify token
+    try {
+      decoded = jwt.verify(oldToken, JWT_SECRET);
+    } catch (err: any) {
+      if (err.name === "TokenExpiredError") {
+        return NextResponse.json(
+          { success: false, message: "Token expired. Login again." },
+          { status: 401 }
+        );
+      }
+      return NextResponse.json(
+        { success: false, message: "Invalid token" },
+        { status: 401 }
+      );
+    }
+
+    // 3⃣ fetch correct logged-in user
+    const user = await User.findById(decoded.id).select("-password");
+    if (!user) {
+      return NextResponse.json(
+        { success: false, message: "User not found!" },
+        { status: 404 }
+      );
+    }
+
+    // 4⃣ create new token
+    const newToken = jwt.sign(
+      { id: user._id, email: user.email, role: user.role },
+      JWT_SECRET,
+      { expiresIn: TOKEN_EXPIRY }
+    );
+
+    return NextResponse.json({
+      success: true,
+      user,
+      token: newToken,
+    });
+
+  } catch (error) {
+    console.error("Profile fetch error:", error);
+    return NextResponse.json(
+      { success: false, message: "Server Error" },
+      { status: 500 }
+    );
+  }
+}
+
+/*import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { connectDB } from "../../lib/mongodb";
 import User from "../../models/User";
@@ -69,3 +140,4 @@ export async function GET(req: Request) {
     );
   }
 }
+*/

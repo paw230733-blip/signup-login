@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
-import { otpStore } from "../send-Otp/route"; // Import same in-memory OTP store
+import { otpStore } from "../send-Otp/route";
+import { connectDB } from "../../lib/mongodb";
+import User from "../../models/User";
 
 export async function POST(req: Request) {
   try {
@@ -20,13 +22,28 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid OTP" }, { status: 400 });
     }
 
-    // Generate JWT token on successful OTP verification
-    const token = jwt.sign({ email }, process.env.JWT_SECRET!, { expiresIn: "1h" });
+    await connectDB();
+    const user = await User.findOne({ email }).select("-password");
 
-    // Clear OTP after verification
+    if (!user) {
+      return NextResponse.json({ error: "User does not exist" }, { status: 404 });
+    }
+
+    // ✔ FIX: Token should include USER ID
+    const token = jwt.sign(
+      { id: user._id, email: user.email, role: user.role },
+      process.env.JWT_SECRET!,
+      { expiresIn: "1h" }
+    );
+
     delete otpStore[email];
 
-    return NextResponse.json({ success: true, token });
+    return NextResponse.json({
+      success: true,
+      token,
+      user
+    });
+
   } catch (error) {
     console.error("Error verifying OTP:", error);
     return NextResponse.json({ error: "Failed to verify OTP" }, { status: 500 });
