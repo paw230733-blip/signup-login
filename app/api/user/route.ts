@@ -1,25 +1,36 @@
 import { NextResponse } from "next/server";
-import User from "../../models/User";
 import { connectDB } from "../../lib/mongodb";
+import User from "../../models/User";
+import jwt from "jsonwebtoken";
 
-export async function GET() {
+export async function GET(req: Request) {
+  await connectDB();
+
+  const token = req.headers.get("authorization")?.split(" ")[1];
+
+  if (!token) {
+    return NextResponse.json({ message: "Token missing" }, { status: 401 });
+  }
+
   try {
-    await connectDB();
+    const decoded: any = jwt.verify(token, process.env.JWT_SECRET!);
 
-    const users = await User.find().select("-password");
+    // ⚠️ No middleware → check admin here
+    if (decoded.role !== "admin") {
+      return NextResponse.json(
+        { message: "Only admin can view users" },
+        { status: 403 }
+      );
+    }
 
-    return NextResponse.json({
-      success: true,
-      users,
-    });
-  } catch (error) {
-    return NextResponse.json(
-      { success: false, message: "Failed to fetch users" },
-      { status: 500 }
-    );
+    // ✔ Only admin can fetch database data
+    const users = await User.find({});
+    return NextResponse.json(users);
+
+  } catch (err) {
+    return NextResponse.json({ error: "Invalid token" }, { status: 401 });
   }
 }
-
 
 
 

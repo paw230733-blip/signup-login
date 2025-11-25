@@ -6,7 +6,7 @@ interface User {
   name: string;
   email: string;
   department: string;
-  phoneNo: string;
+  phoneNo: number;
 }
 
 export default function ProfilePage() {
@@ -33,7 +33,7 @@ export default function ProfilePage() {
 
         if (data.success) {
           setUser(data.user);
-          // Save new token if backend sends it
+        
           if (data.token) localStorage.setItem("token", data.token);
         } else {
           alert(data.message || "Failed to fetch profile");

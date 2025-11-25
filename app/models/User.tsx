@@ -32,12 +32,16 @@ const userSchema = new mongoose.Schema(
     department: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
-    role: { type: String, enum: ["admin", "user"] }
+    number:{ type :Number, required: true },
+
+    // FIX: Add default role = "user"
+    role: { type: String, enum: ["admin", "user"], default: "user" }
   },
   { timestamps: true }
 );
 
 export default mongoose.models.User || mongoose.model("User", userSchema);
+
 /*
 import { Schema, model, models } from "mongoose";
 

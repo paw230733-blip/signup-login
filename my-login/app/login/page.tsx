@@ -9,38 +9,32 @@ import SignUpPage from "../signUp/page";
 
 export default function LoginPage() {
   const [enteredOtp, setEnteredOtp] = useState("");
-  const router = useRouter();
+  const router =  useRouter();
   const [showSignup, setShowSignup] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
   const auth = useSelector((state: RootState) => state.auth);
-  const [profile, setProfile] = useState<any>(null);
+  const [profile,  setProfile] = useState<any>(null);
 
   useEffect(( ) => {
     dispatch(loadFromStorage());
   }, [dispatch]);
+/* 
+ useEffect (()=> {
+dispatch (loadFromStorage());}
+[dispatch ]);
+*/
 
   const handleSendOtp = async () => {
     if (!auth.email) {
       alert("Please enter your email first!");
       return;
     }
-
-
-    const res = await fetch("/api/send-otp", {
+ const res = await fetch("/api/send-otp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: auth.email }),
     }); 
-    /*  useeffect(( )=>{
-     dispatch(loaclfromStorage());
-  [dispatch] );
-   const handleSendotp= async ()=>{
-    if (!auth.email){
-     alert "plaese enter your email first !");
-     return ;}  const res= await fetch("/api/send-otp",{
-      method  :" post '
-      headers:["})}})
-     
+    /* 
     */
 
     const data = await res.json();
@@ -69,25 +63,8 @@ export default function LoginPage() {
       alert("❌ Invalid OTP");
       return;
     }
- /* const handleverfiyopt = async =(){
-   const savedotp= auth.otp  || (typeof window!=='undefined' ? localstorage('otp'): null  || " ");
-   const entered =(enterotp  || " ").trime();
-    const entered = ( saved  || " ").trim();
-     if (!enetre){
-      alter('plaese enter the opt):
-      return ;}
-       if (expected && enter !== expected){
-        alter (Invalid otp ")");
-         return ;
-         }
-          try { 
-          const res =await fetch(" /api/verfiy-otp");
-           method :"post ", head
-           :{ content-type "; application/json "},
-  });
-   const data= awit res.json();
-    if (res.ok && data.token ){
-    }
+ /* 
+
  */
     try {
       const res = await fetch("/api/verify-otp", {

@@ -1,10 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import loginReducer from "./loginSlice";
-import authReducer from "../store/signupSlice";
+
 export const store = configureStore({
   reducer: {
     auth: loginReducer,
-    auth: authReducer,
+    
   },
 });
 

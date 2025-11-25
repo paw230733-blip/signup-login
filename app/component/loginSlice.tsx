@@ -32,7 +32,7 @@ const loginSlice = createSlice({
     },
     logout: (state) => {
       state.token = null;
-      state.user = null;
+      state.user = null; 
     },
   },
 });

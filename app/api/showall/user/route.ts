@@ -20,7 +20,13 @@ export async function GET(req: Request) {
         success: false,
         message: "Access denied! Only admin can view all users.",
       });
-    }
+    } 
+    /*  
+    
+
+
+    
+    */
 
     const users = await User.find();
 

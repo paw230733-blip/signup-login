@@ -1,102 +1,95 @@
 "use client";
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
-  const [showOtpInput, setShowOtpInput] = useState(false);
+  const [password, setPassword] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSendOtp = async (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/send-Otp", {
+
+    const res = await fetch("/api/showall/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, password }),
     });
+
     const data = await res.json();
-    if (res.ok) {
-      alert("OTP sent to your email!");
-      setShowOtpInput(true);
-    } else {
-      alert(data.message || "Failed to send OTP");
+    if (!res.ok) {
+      setErrorMsg(data.message);
+      return;
     }
+
+    localStorage.setItem("token", data.token);
+    router.push("/profile");
   };
 
-  const handleVerifyOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = await fetch("/api/verify-otp", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, otp }),
-    });
-    const data = await res.json();
-    if (res.ok) {
-     localStorage.setItem("email", email);
-      alert("Login successful!");
-      router.push("/profile");
-    } else {
-      alert(data.message || "Invalid OTP");
-    }      
-    
-  };
-  /*   
-  
-  */
+ return (
+  <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-500 to-purple-600">
+    <div className="bg-white/20 backdrop-blur-xl shadow-2xl rounded-2xl p-8 w-full max-w-md border border-white/30 transform transition duration-500 hover:scale-105">
+      
+      <h2 className="text-3xl font-extrabold text-center text-white mb-6 drop-shadow-md">
+        Welcome Back 👋
+      </h2>
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-white p-6">
-      <div className="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-md transform hover:scale-105 transition duration-300">
-        <h2 className="text-3xl font-extrabold text-center text-blue-700 mb-8 drop-shadow-md">
-          {showOtpInput ? "Verify OTP" : "Login with OTP" }
-        </h2>
+      <form onSubmit={handleLogin}>
+        <label className="text-white font-semibold mb-1 block">
+          Email Address
+        </label>
+        <input
+          type="email"
+          placeholder="Enter Email"
+          className="w-full p-3 rounded-lg mb-4 bg-white/80 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
 
-        {!showOtpInput ? (
-          <form onSubmit={handleSendOtp} className="space-y-5">
-            <input
-              type="email"
-              placeholder="Enter your Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm placeholder-gray-400"
-            />
-            <button
-              type="submit"
-              className="w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 shadow-lg hover:shadow-xl transition duration-300"
-            >
-              Send OTP
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={handleVerifyOtp} className="space-y-5">
-            <input
-              type="text"
-              placeholder="Enter OTP"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-              className="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 shadow-sm placeholder-gray-400"
-            />
-            <button
-              type="submit"
-              className="w-full bg-green-600 text-white font-bold py-3 rounded-xl hover:bg-green-700 shadow-lg hover:shadow-xl transition duration-300"
-            >
-              Verify OTP
-            </button>
-          </form>
-        )}
+        <label className="text-white font-semibold mb-1 block">
+          Password
+        </label>
+        <input
+          type="password"
+          placeholder="Enter Password"
+          className="w-full p-3 rounded-lg mb-6 bg-white/80 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
 
-        <p className="text-center text-gray-600 mt-6">
-          Don’t have an account?{" "}
-          <button
+        <button
+          type="submit"
+          className="w-full py-3 text-white font-bold rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:opacity-90 transition-all shadow-lg"
+        >
+          Login
+        </button>
+      </form>
+
+      {errorMsg && (
+        <p className="text-yellow-200 text-center mt-4 font-semibold">
+          {errorMsg}
+        </p>
+      )}
+
+<button
+            onClick={() => router.push("/showall/login")}
+            className="text-red-600  font-semibold hover:underline ml-40 mx-10"
+          >
+            ForGet Email
+          </button>
+      <p className="text-white text-center mt-5">
+        Don’t have an account?{" "}
+         <button
             onClick={() => router.push("/signup")}
             className="text-blue-600 font-semibold hover:underline"
           >
             signup
           </button>
-        </p>
-      </div>
+      </p>
     </div>
-  );
+  </div>
+);
 }

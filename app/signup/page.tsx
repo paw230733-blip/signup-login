@@ -11,6 +11,7 @@ export default function SignupPage() {
     email: "",
     password: "",
     department: "",
+    number:" ",
     role: "",
   });
 
@@ -32,6 +33,11 @@ export default function SignupPage() {
     const data = await res.json();
 
     if (data.success) {
+      localStorage.setItem(" email", form.email);
+      localStorage.setItem("password", form.password);
+      localStorage.setItem(" department", form .department);
+      localStorage.setItem(" role", form.role);
+      console.log(form);
       alert("Signup successful!");
       router.push("/login");
     } else {
@@ -82,24 +88,30 @@ export default function SignupPage() {
             className="w-full px-5 py-3 border border-gray-300 rounded-xl 
               focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm placeholder-gray-400"
           />
+            <input
+            name="number"
+            type="number"
+            placeholder="Number"
+            onChange={handleChange}
+            className="w-full px-5 py-3 border border-gray-300 rounded-xl 
+              focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm placeholder-gray-400"
+          />
 
-          
-
-          <button
+      <button
             type="submit"
             className="w-full bg-blue-600 text-white font-bold py-3 rounded-xl 
               hover:bg-blue-700 shadow-lg hover:shadow-xl transition duration-300"
           >
-            Signup
+            sumbit
           </button>
 
           <button
             type="button"
-            onClick={() => router.push("/showall/login")}
+            onClick={() => router.push("/showall")}
             className="w-full mt-2 bg-blue-100 text-blue-600 font-semibold py-3 rounded-xl 
               hover:bg-blue-200 hover:underline shadow-sm transition duration-200"
           >
-            Show All Users
+          Show All Users
           </button>
 
         </form>

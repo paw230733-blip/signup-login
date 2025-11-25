@@ -10,6 +10,7 @@ interface User {
 }
 
 interface UserState {
+  email: any;
   users: User[]; // multiple users list
   selectedUser: User | null; // for editing
 }
@@ -46,8 +47,19 @@ const userSlice = createSlice({
     selectUser(state, action: PayloadAction<string>) {
       const found = state.users.find((u) => u.id === action.payload);
       state.selectedUser = found || null;
-    },
-
+    },/*  selectUser (state,aciton :payloadAction<string){
+     const found = state.user.find((u)=> u.id === action.payload);
+     state.selectedUser = found || null;
+     }
+     updateUser(state,action: payloadAction <User>){
+     const index = state.users.findIndex((u)=>u.id === action.payload.id);
+     if (inedx !==-1){
+      state.users[index]= action.payload;
+      saveToStorage(state.users);
+      }}
+    */
+ 
+    
     // ✅ Update user details
     updateUser(state, action: PayloadAction<User>) {
       const index = state.users.findIndex((u) => u.id === action.payload.id);

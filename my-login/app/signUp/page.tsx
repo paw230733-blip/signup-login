@@ -48,7 +48,7 @@ export default function SignUpPage() {
         dispatch(setUser(userData));
         dispatch(setToken(localToken));
 
-        alert("✅ Signup successful (saved in MongoDB)!");
+        alert("✅ Signup successfull (saved in MongoDB)!");
         setFormData({
           name: "",
           department: "",
