@@ -19,15 +19,16 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+    
     /*
-     const { eamail, passowrd , name , departement, phoneNO, role}= await res.json();
-    const existion = await User.findON({ email});
-     if (existing ){
-      return NextResponse.json(
-       { success: false, message: " Email already registered"},
-        { status: 400}
-         );
-         } const hashedPassword = await bcrypt.hash(password, 10);
+     export async functio Post (req: Request){
+      try { 
+      await connectedDB();
+       const { name , email ,password , departemetn , phoenNo role }= 
+        awwait req.json();
+        const existiong = await User.findOne({ emiald });
+         if (existing ){ return NextResponse.json(
+         )}}}
     */
 
     // hash password
@@ -55,6 +56,44 @@ export async function POST(req: Request) {
     );
   }
 }
+/*
+import { useEffect, useState } from "react";
+import { io } from "socket.io-client";
+
+const socket = io("http://localhost:3001");
+
+export default function Chat() {
+  const [message, setMessage] = useState("");
+  const [messages, setMessages] = useState<string[]>([]);
+
+  useEffect(() => {
+    socket.on("receiveMessage", (msg) => {
+      setMessages((prev) => [...prev, msg]);
+    });
+
+    return () => socket.off("receiveMessage");
+  }, []);
+
+  const sendMessage = () => {
+    socket.emit("sendMessage", message);
+    setMessage("");
+  };
+
+  return (
+    <>
+      <input value={message} onChange={(e) => setMessage(e.target.value)} />
+      <button onClick={sendMessage}>Send</button>
+
+      {messages.map((msg, i) => (
+        <p key={i}>{msg}</p>
+      ))}
+    </>
+  );
+}
+
+
+
+*/
 
 /*import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";

@@ -28,13 +28,16 @@ export default function EditProfilePage() {
         router.push("/login");
         return;
       }
+      /*
+      
+      */
+
 
       try {
         const res = await fetch("/api/profile/update", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
-
         if (data.success) {
           setFormData(data.user);
           if (data.token) localStorage.setItem("token", data.token); // Save new token
@@ -51,7 +54,8 @@ export default function EditProfilePage() {
         setLoading(false);
       }
     };
-
+/* 
+*/
     fetchProfile();
   }, [router]);
 

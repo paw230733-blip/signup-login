@@ -8,14 +8,17 @@ export async function POST(req: Request) {
   try {
     const { email } = await req.json();
 
-    if (!email) {
+    if (!email) { 
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
-
-    /*  
-
+    /*   
     
-     */
+    
+     
+        
+   
+
+    */
     // Generate 6-digit OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     otpStore[email] = otp;
@@ -30,6 +33,7 @@ export async function POST(req: Request) {
         pass: process.env.EMAIL_PASS, // your gmail app password
       },
     });
+      
 // send the otp for email 
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
@@ -38,7 +42,8 @@ export async function POST(req: Request) {
       text: `Your OTP is ${otp}`,
     });
     
-    /*
+    /* 
+    
 
     */
 

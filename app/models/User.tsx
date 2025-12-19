@@ -34,7 +34,7 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true },
     number:{ type :Number, required: true },
 
-    // FIX: Add default role = "user"
+  
     role: { type: String, enum: ["admin", "user"], default: "user" }
   },
   { timestamps: true }

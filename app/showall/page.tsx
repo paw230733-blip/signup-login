@@ -11,7 +11,7 @@ export default function LoginPage() {
   const handleLogin = async (e: any) => {
     e.preventDefault();
 
-    const res = await fetch("/api/user", {
+    const res = await  fetch("/api/user", {
       method: "GET",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),

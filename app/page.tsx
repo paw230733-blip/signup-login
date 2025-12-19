@@ -2,7 +2,7 @@
 import React from "react";
 
 
-import LoginPage from "./login/page";
+import LoginPage from "./showall/login/page";
 
 import SignupPage from "./signup/page";
  // 👈 make sure path is correct

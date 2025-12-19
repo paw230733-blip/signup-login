@@ -9,8 +9,8 @@ const TOKEN_EXPIRY = "1h";
 export async function GET(req: Request) {
   try {
     await connectDB();
-
-    // 1⃣ token fetch
+   
+    
     const authHeader = req.headers.get("authorization");
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return NextResponse.json(
@@ -21,15 +21,15 @@ export async function GET(req: Request) {
 
     const oldToken = authHeader.split(" ")[1];
     let decoded: any;
+  
 
-    // 2⃣ verify token
-    try {
-      decoded = jwt.verify(oldToken, JWT_SECRET);
-    } catch (err: any) {
-      if (err.name === "TokenExpiredError") {
-        return NextResponse.json(
+     try {         
+       decoded = jwt.verify(oldToken, JWT_SECRET);
+          } catch (err: any) { 
+           if (err.name === "TokenExpiredError") {
+     return NextResponse.json( 
           { success: false, message: "Token expired. Login again." },
-          { status: 401 }
+          { status: 401 }  
         );
       }
       return NextResponse.json(
@@ -38,7 +38,7 @@ export async function GET(req: Request) {
       );
     }
 
-    // 3⃣ fetch correct logged-in user
+  
     const user = await User.findById(decoded.id).select("-password");
     if (!user) {
       return NextResponse.json(
@@ -47,12 +47,12 @@ export async function GET(req: Request) {
       );
     }
 
-    // 4⃣ create new token
+  
     const newToken = jwt.sign(
       { id: user._id, email: user.email, role: user.role },
       JWT_SECRET,
       { expiresIn: TOKEN_EXPIRY }
-    );
+    );  
 
     return NextResponse.json({
       success: true,
@@ -98,12 +98,12 @@ export async function GET(req: Request) {
       decoded = jwt.verify(oldToken, JWT_SECRET);
     } catch (err: any) {
       if (err.name === "TokenExpiredError") {
-        return NextResponse.json(
+        return NextResponse.json(   
           { success: false, message: "Token expired. Please login again." },
           { status: 401 }
         );
-      } else {
-        return NextResponse.json(
+      } else {  
+        return NextResponse.json( 
           { success: false, message: "Invalid token" },
           { status: 401 }
         );
@@ -140,4 +140,125 @@ export async function GET(req: Request) {
     );
   }
 }
-*/
+*/ 
+
+
+/*
+class Student {
+  name: string;
+  age: number;
+
+  constructor(name: string, age: number) {
+    this.name = name;  
+    this.age = age;
+  }
+     display() {
+    console.log(`Name: ${this.name}, Age: ${this.age}`);
+  }
+}
+
+
+   const student1 = new Student("Pawan", 22);
+ 
+  student1.display();
+
+
+// polymorpshium
+    
+     class Animal{
+      sound (){
+      console.log( " Animal speak anything")
+   }
+ }
+
+    class Dog extends Animal {
+  sound() {
+    console.log("Dog barks");
+  }
+}
+
+
+class Cat extends Animal {
+  sound() {
+    console.log("Cat meows");
+  }
+}
+const animals: Animal[] = [new Dog(), new Cat()];
+ 
+animals.forEach((a) => {
+  a.sound();
+});
+ 
+// abstraction example
+class Bank {
+  getCustomerName() {
+    return "Customer Name";
+  }
+
+//  create the abstract method 
+  calinterset() {
+    throw new Error(" implemented");
+
+  }
+    
+  
+  class SBI extends Bank {
+  calinterset() {
+    return "SBI interest is 5%";
+  }
+  }
+   class punjab extends Bank{ 
+    calinterset(){
+       return " SBI interset is 5%";
+    }
+   }
+
+class HDFC extends Bank {
+  calinterset() {
+    return "HDFC interest is 6%";
+  }
+} 
+
+ const bank1 = new SBI();
+console.log(bank1.calinterset());
+
+const bank2 = new HDFC();
+console.log(bank2.calinterset());
+
+const bank3 = new punjab();
+ console.log(bank3.calinterset());
+
+}
+ 
+
+// inheritance
+ class Animal {
+   eat (){
+     console.log( " the animal eats something ");
+   }
+    class Cat extends Animal{ 
+      speak(){
+         console.log(" the cat sepak something ");
+      }
+       
+      class Dog extends Animal{
+         speak(){
+           console.log(" dog bark ");
+         }
+      }
+       const Dog1= new Dog ();
+
+      const cat1= new cat ();
+      cat1.eat();
+      cat1.speak();
+      Dog1.eat();
+      Dog1.speak();
+
+
+    }
+ }
+
+
+ */
+ 
+

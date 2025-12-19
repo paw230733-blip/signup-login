@@ -7,10 +7,10 @@ export default function SignupPage() {
   const router = useRouter();
 
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    department: "",
+    name: " ",
+    email: " ",
+    password: " ",
+    department: " ",
     number:" ",
     role: "",
   });

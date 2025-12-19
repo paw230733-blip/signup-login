@@ -20,25 +20,34 @@ export async function POST(req: Request) {
       );
     }
 
-     /*
-      const { eamil , passowrd } await res.json();
-       const user = await User.findone({email});
-       if (!user){ return NextResponse.json(" message: "user not found " } { status : 404});
-       }
-       const isMatch =await bcrypt.comapre(passwored, user.password);
-       if (!ismatch) { retrun NextResponse.json( { message " invalid crdentails "},{ status: 401})};
-const token = jwt.sign(
-{ id; user.-id,
-  email: user.email,
-  role: user.role,
-  name : user.name, 
-  departemnt: user.departemnt,
-  phoneNo: user.PhoneNo
-  }, process.env.JWT-SECRET !, { expiresIn: " 1h"});
-  console.log(" Logged in user:", user.email, user.role);
+     /* 
+     export async function Post (req:Request){
+     try{
+      awiat conectDB();
+       cons t{ email, password}= await req.json();
+        const user= await User.findone({email});
+        if (!user){ 
+         return NextResponse.json({ message" user not found"}, { status: 404});
+         }
+          const isMatch= await bcrypt.compare(password, user.password);
+           if (!isMatch){ 
+           return NextResponse.jons(
+            { message: " invalid credentials"}, {status:401}
+             )
+            }
+              const token = jwt.sign{
+               { id: user._id,
+                 email: user.email,
+                  role:user.role,
+                   name : user.name,
+                    department: user.dpartment,
+                    phoneNo: user.phoneNo
+  },process.env.JWT-SECRET!,{
+  expiresIn:"1h"}
 
-    
-  }
+                })
+             }}  
+  
   */
 
     // ✔ FIX: Include all user data inside token
@@ -57,17 +66,16 @@ const token = jwt.sign(
     );
     console.log("Logged in user:", user.email, user.role);
 
-    /*  
-     const token = jwt.sign(
-      {  id :user._id, email: user.email,
-        role: user.role, 
-        name : user.name,
-         department: user.department, 
-         phoneNo: user.phoneNo
-         })
+    /* 
+     const token  =  jwt.sign(
+      { id: user._id , 
+       email: User.email, 
+       role: user.role }) 
+
+         
     */
-    // ✔ Clean user
-    const cleanUser = {
+    // ✔ Clean user  
+    const cleanUser = { 
       id: user._id.toString(),
       name: user.name,
       email: user.email,
@@ -76,30 +84,22 @@ const token = jwt.sign(
       role: user.role
     };
 
+    /*
+      const cleanUser = { 
+      id: user._id.toString(),
+      
+      }
+    */
     return NextResponse.json({
       success: true,
       token,
       user: cleanUser,
     });
-    /*   const cleanUser = { id
-    : user._id.toString(),
-    name: user.name,
-    email: user.email,
-     department: user.department,
-     phoneNo: user.phoneNo, 
-     role: user.role
-     };
-      reutn NextResponse.json({
-       success: true, 
-       token, 
-       user: cleanUser
-       }) { catch(error){
-         return NextResponse.json(
-         { message: " Server error"},
-          { status: 500}
-           );
-           }
-           }
+    /*  
+     const cleanUser= {
+      id: user.id.toString ;}
+     
+    
     */
 
   } catch (error) {

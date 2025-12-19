@@ -4,10 +4,10 @@ import User from "../../models/User";
 import jwt from "jsonwebtoken";
 
 export async function GET(req: Request) {
-  await connectDB();
+  await connectDB();  
 
   const token = req.headers.get("authorization")?.split(" ")[1];
-
+  
   if (!token) {
     return NextResponse.json({ message: "Token missing" }, { status: 401 });
   }

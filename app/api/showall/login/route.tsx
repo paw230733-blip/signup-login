@@ -20,12 +20,9 @@ export async function POST(req: Request) {
       );
     }
 
-     /* 
-     
+    /*   
 
-    
-  
-  */
+    */
 
     // ✔ FIX: Include all user data inside token
     const token = jwt.sign(
@@ -45,7 +42,7 @@ export async function POST(req: Request) {
 
     /*  
     
-         })
+         
     */
     // ✔ Clean user
     const cleanUser = {
@@ -63,14 +60,7 @@ export async function POST(req: Request) {
       user: cleanUser,
     });
     /*  
-    return NextResponse.json({
-     success: true, 
-     token, 
-     user: cleanUser,
-     } catch (error){
-       return NextResponse.json({
-        message:" Server error"},
-        {status: 500})})
+    
     
     */
 

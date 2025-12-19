@@ -17,6 +17,9 @@ export async function POST(req: Request) {
     if (!storedOtp) {
       return NextResponse.json({ error: "OTP expired or not sent" }, { status: 400 });
     }
+    /*
+     if 
+    */
 
     if (storedOtp !== otp) {
       return NextResponse.json({ error: "Invalid OTP" }, { status: 400 });
